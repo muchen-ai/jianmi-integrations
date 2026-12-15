@@ -1,0 +1,30 @@
+{
+  "name": "list_my_tasks",
+  "description": "只读查询当前企业内本人可处理的待审核和待补交数量。身份由企业会话确定。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "properties": {
+          "status": { "const": "ok" },
+          "pendingReview": { "type": "integer", "minimum": 0 },
+          "pendingResubmission": { "type": "integer", "minimum": 0 }
+        },
+        "required": ["status", "pendingReview", "pendingResubmission"],
+        "additionalProperties": false
+      },
+      {
+        "properties": {
+          "status": { "enum": ["open_app", "unavailable"] }
+        },
+        "required": ["status"],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

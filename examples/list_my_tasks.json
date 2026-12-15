@@ -1,0 +1,51 @@
+[
+  {
+    "case": "本人有待办",
+    "input": {},
+    "output": { "status": "ok", "pendingReview": 2, "pendingResubmission": 1 },
+    "valid": true
+  },
+  {
+    "case": "本人暂无待办",
+    "input": {},
+    "output": { "status": "ok", "pendingReview": 0, "pendingResubmission": 0 },
+    "valid": true
+  },
+  {
+    "case": "仅允许回到应用查看",
+    "input": {},
+    "output": { "status": "open_app" },
+    "valid": true
+  },
+  {
+    "case": "无法查询",
+    "input": {},
+    "output": { "status": "unavailable" },
+    "valid": true
+  },
+  {
+    "case": "拒绝指定其他人",
+    "input": { "member": "other" },
+    "valid": false
+  },
+  {
+    "case": "拒绝额外的业务字段",
+    "output": { "status": "ok", "pendingReview": 1, "pendingResubmission": 0, "amount": 12 },
+    "valid": false
+  },
+  {
+    "case": "拒绝在受限结果里携带数量",
+    "output": { "status": "open_app", "pendingReview": 1 },
+    "valid": false
+  },
+  {
+    "case": "拒绝缺少一类计数的响应",
+    "output": { "status": "ok", "pendingReview": 0 },
+    "valid": false
+  },
+  {
+    "case": "拒绝负数",
+    "output": { "status": "ok", "pendingReview": 0, "pendingResubmission": -1 },
+    "valid": false
+  }
+]

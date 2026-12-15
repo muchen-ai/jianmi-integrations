@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+.local/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.lic
