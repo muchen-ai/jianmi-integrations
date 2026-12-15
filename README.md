@@ -4,7 +4,7 @@
 
 面向准备为简秘开发 MCP 工具、Skill 或即时通讯应用的团队。首个示例回答一个问题「我还有多少条待办？」员工可以在获准的私聊中查看本人待审核和待补交数量，具体事项回到简秘处理。
 
-**当前提供只读工具契约草案、合成用例和 Skill 示例。** 尚未提供可调用的企业接口、MCP 服务或消息机器人。以下演练完全离线，无需企业账号。
+**当前提供可运行的 [MCP 标准输入输出适配器](mcp/jianmi-mcp-server/README.md)、[接口说明](openapi/task-counts.json)、合成用例和 Skill 示例。** 查询真实待办需要已开通的企业接口和个人工具令牌。以下演练完全离线，无需企业账号。
 
 ## 五仓架构
 
@@ -18,7 +18,7 @@
 | `jianmi-platform/` | 私有 | 运营、交付与授权 | 服务商管理客户开通和授权签发 |
 | [`jianmi-deploy/`](https://github.com/muchen-ai/jianmi-deploy) | 公开 | 私有化部署准备 | `skills/jianmi-install/` 提供只读主机预检与部署 Skill |
 | [`jianmi-connect/`](https://github.com/muchen-ai/jianmi-connect) | 公开 | 企业自建连接 | `docs/` 提供接入方式选型和断网、撤权验收清单 |
-| **[`jianmi-integrations/`](#本仓目录)** | 公开 | 开放工具集成 | `contracts/` 放工具契约，`examples/` 和 `skills/` 提供离线示例 |
+| **[`jianmi-integrations/`](#本仓目录)** | 公开 | 开放工具集成 | `mcp/` 提供本机待办适配器，`examples/` 和 `skills/` 提供离线示例 |
 
 ## 快速入门
 
@@ -30,7 +30,7 @@
 python3 tests/test_contract.py
 ```
 
-测试仅校验数据格式和字段限制。真实身份、权限与消息投递需要在接入时另行验证。
+上述测试只校验数据格式和字段限制。可继续按 [MCP 适配器说明](mcp/jianmi-mcp-server/README.md) 做本机协议联调。即时通讯机器人尚未交付。
 
 ## 本人待办契约
 
@@ -50,7 +50,7 @@ python3 tests/test_contract.py
 
 ### 开放集成工程
 
-以下模块按工具、语言和渠道组织。新目录用于说明集成边界，当前可验证的内容是[本人待办契约与离线用例](#本人待办契约)。
+以下模块按工具、语言和渠道组织。首个工具是[本人待办](#本人待办契约)，其他通道和业务技能只提供规划说明。
 
 - [`mcp/`](mcp/)　MCP 服务
   - [`jianmi-mcp-server/`](mcp/jianmi-mcp-server/)　简秘 MCP 服务端
@@ -80,6 +80,6 @@ python3 tests/test_contract.py
 | [`examples/`](examples/) | [合成用例](examples/list_my_tasks.json) 包括有效响应和拒绝场景，`valid` 表示数据是否应通过校验。 |
 | [`skills/`](skills/) | 按工具分目录存放 Skill 示例。 |
 | [`skills/jianmi-my-tasks/`](skills/jianmi-my-tasks/) | [SKILL.md](skills/jianmi-my-tasks/SKILL.md) 约定私聊回复、演练和失败处理。 |
-| [`tests/`](tests/) | [test_contract.py](tests/test_contract.py) 离线验证工具契约与样例。 |
+| [`tests/`](tests/) | [test_contract.py](tests/test_contract.py) 验证契约与样例，[test_mcp.py](tests/test_mcp.py) 使用真实本机 MCP 客户端和合成服务。 |
 
 本仓库采用 [Apache License 2.0](LICENSE)。

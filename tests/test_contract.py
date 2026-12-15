@@ -12,6 +12,13 @@ def load(folder):
 
 
 class TaskContractTest(unittest.TestCase):
+    def test_openapi(self):
+        spec = json.loads((ROOT / "openapi/task-counts.json").read_text())
+        operation = spec["paths"]["/api/v1/me/task-counts"]["get"]
+        self.assertEqual(operation["operationId"], load("contracts")["name"])
+        schema = operation["responses"]["200"]["content"]["application/json"]["schema"]
+        self.assertEqual(schema["$ref"], "../contracts/list_my_tasks.json#/outputSchema")
+
     def test_examples(self):
         contract = load("contracts")
         validators = {}

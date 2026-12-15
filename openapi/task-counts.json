@@ -1,0 +1,25 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "简秘本人待办", "version": "1.0.0" },
+  "paths": {
+    "/api/v1/me/task-counts": {
+      "get": {
+        "operationId": "list_my_tasks",
+        "summary": "只读统计当前成员可处理的待办",
+        "security": [{ "personalToolToken": [] }],
+        "responses": {
+          "200": {
+            "description": "仅 ok 状态携带数量",
+            "content": {
+              "application/json": { "schema": { "$ref": "../contracts/list_my_tasks.json#/outputSchema" } }
+            }
+          },
+          "default": { "description": "工具统一返回 unavailable，丢弃错误详情" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": { "personalToolToken": { "type": "http", "scheme": "bearer" } }
+  }
+}

@@ -47,5 +47,20 @@
     "case": "拒绝负数",
     "output": { "status": "ok", "pendingReview": 0, "pendingResubmission": -1 },
     "valid": false
+  },
+  {
+    "case": "拒绝将布尔值当作数量",
+    "output": { "status": "ok", "pendingReview": true, "pendingResubmission": 0 },
+    "valid": false
+  },
+  {
+    "case": "拒绝未知状态",
+    "output": { "status": "hidden" },
+    "valid": false
+  },
+  {
+    "case": "失败时不得附带错误详情",
+    "output": { "status": "unavailable", "message": "sample" },
+    "valid": false
   }
 ]

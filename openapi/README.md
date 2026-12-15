@@ -1,5 +1,5 @@
-# 开放接口规范
+# 简秘只读接口
 
-用于发布企业 API 的版本化接口说明。已有工具契约仅供离线演练。
+[OpenAPI 3.1 描述](task-counts.json)引用[本人待办契约](../contracts/list_my_tasks.json)作为响应结构。使用支持跨文件引用的工具时请保留本仓目录关系。服务端只依据个人工具令牌识别调用者，接口不接收查询参数或请求体。
 
-[计划中的模块 · 返回本仓目录](../README.md#本仓目录) · [只读契约示例](../contracts/list_my_tasks.json)
+[本机 MCP 适配器](../mcp/jianmi-mcp-server/README.md) · [权限与接入](../docs/本人待办接入设计.md)
