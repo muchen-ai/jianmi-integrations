@@ -46,6 +46,31 @@ python3 tests/test_contract.py
 
 ## 本仓目录
 
+### 开放集成工程
+
+以下模块按工具、语言和渠道组织。新目录用于说明集成边界，当前可验证的内容是[本人待办契约与离线用例](#本人待办契约)。
+
+- [`mcp/`](mcp/)　MCP 服务
+  - [`jianmi-mcp-server/`](mcp/jianmi-mcp-server/)　简秘 MCP 服务端
+- [`skills/`](skills/)　业务技能
+  - [`project-query/`](skills/project-query/)　项目查询
+  - [`finance-report/`](skills/finance-report/)　财务报表
+  - [`contract-review/`](skills/contract-review/)　合同审阅
+  - [`weekly-report/`](skills/weekly-report/)　经营周报
+- [`sdk/`](sdk/)　开发工具包
+  - [`typescript/`](sdk/typescript/)　TypeScript SDK
+  - [`python/`](sdk/python/)　Python SDK
+- [`connectors/`](connectors/)　第三方连接器
+  - [`feishu/`](connectors/feishu/)　飞书
+  - [`dingtalk/`](connectors/dingtalk/)　钉钉
+  - [`wecom/`](connectors/wecom/)　企业微信
+  - [`workbuddy/`](connectors/workbuddy/)　WorkBuddy
+- [`openapi/`](openapi/)　开放接口规范
+- [`examples/`](examples/)　合成用例与集成示例
+- [`docs/`](docs/)　集成说明与架构图
+
+### 现有契约、示例与测试
+
 | 路径（相对仓库根目录） | 用途 |
 | --- | --- |
 | [`docs/`](docs/) | [架构图](docs/architecture.svg) 标明工具与企业服务的关系。 |
